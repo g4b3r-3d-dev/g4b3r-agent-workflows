@@ -1,6 +1,6 @@
-# Instruções do repositório para GitHub Copilot e agentes
+# Instruções do repositório para agentes
 
-Estas instruções são autossuficientes para agentes que atuam pela interface do GitHub, incluindo revisão de código. Leia AGENTS.md e COPILOT-MANAGER.md. COPILOT-RENDERER deve consultar COPILOT-RENDERER.md e .github/agents/copilot-renderer.agent.md; COPILOT-IMPLEMENTER deve consultar .github/agents/copilot-implementer.agent.md; COPILOT-REVIEW deve consultar COPILOT-REVIEW.md e .github/agents/copilot-review.agent.md; COPILOT-MANAGER deve consultar .github/agents/copilot-manager.agent.md. As regras técnicas e de ownership continuam obrigatórias.
+Estas instruções são autossuficientes para agentes que atuam pela interface do GitHub, incluindo revisão de código. Os perfis COPILOT-* identificam papéis operacionais e não dependem do serviço GitHub Copilot Cloud. Leia AGENTS.md e COPILOT-MANAGER.md. COPILOT-RENDERER deve consultar COPILOT-RENDERER.md e .github/agents/copilot-renderer.agent.md; COPILOT-IMPLEMENTER deve consultar .github/agents/copilot-implementer.agent.md; COPILOT-REVIEW deve consultar COPILOT-REVIEW.md e .github/agents/copilot-review.agent.md; COPILOT-MANAGER deve consultar .github/agents/copilot-manager.agent.md. As regras técnicas e de ownership continuam obrigatórias.
 
 ## Operação autônoma dos agentes
 
@@ -14,13 +14,13 @@ Estas instruções são autossuficientes para agentes que atuam pela interface d
 - Trabalhe somente no objetivo, nos arquivos e nos critérios explicitamente aprovados. Não faça refatorações oportunistas nem amplie o escopo.
 - **COPILOT-MANAGER** coordena objetivos, prioridades, dependências e critérios; é o único agente autorizado a usar o computador/workspace do gerente; executa e registra validações; confere a prontidão operacional e faz merge após os gates e a aprovação formal independente. Não decide a aprovação técnica.
 - **COPILOT-RENDERER** é o especialista de implementação do Renderer Core: propõe decomposição de objetivos aprovados e implementa somente paths autorizados do módulo renderer, após confirmação do Manager. Nunca usa o computador/workspace do gerente, não executa validações dinâmicas, não aprova nem faz merge.
-- **COPILOT-IMPLEMENTER** implementa tarefas genéricas atribuídas pelo Manager em módulos fora do domínio especialista do Renderer, respeitando o roteador. Implementadores publicam PRs focados e solicitam revisão independente. **COPILOT-REVIEW** é a autoridade exclusiva de decisão técnica, mas só a identidade GitHub independente designada pode emitir APPROVED formal. Autor/implementador, revisor e gerente de integração devem usar identidades GitHub distintas no mesmo PR. Revisores e implementadores nunca fazem merge.
+- **COPILOT-IMPLEMENTER** implementa tarefas genéricas atribuídas pelo Manager em módulos fora do domínio especialista do Renderer, respeitando o roteador. Implementadores publicam PRs focados e solicitam revisão independente. **COPILOT-REVIEW** é a autoridade exclusiva de decisão técnica, mas só a identidade GitHub independente designada pode emitir APPROVED formal. O autor do PR e o COPILOT-MANAGER responsável pela integração podem usar a mesma identidade GitHub; não é necessária uma terceira conta exclusivamente para integrar. COPILOT-REVIEW deve usar uma identidade GitHub independente, diferente do autor/implementador/committers e também da identidade do Manager que fará o merge. Revisores e implementadores nunca fazem merge.
 - Agentes com acesso somente ao GitHub limitam-se a arquivos, diffs, comentários e checks disponibilizados pela API/interface. Não alegue acesso ao terminal, workspace, janela do aplicativo, GPU ou hardware que não possui.
 
 ## Aprovação independente e integração segura
 
 - A aprovação técnica exige uma review formal do GitHub em estado `APPROVED`, emitida por identidade designada pelo mantenedor e diferente do autor do PR, das identidades que implementaram/assinaram os commits e da identidade que fará o merge.
-- O perfil/agente não é uma identidade GitHub. Não use a mesma conta em papéis diferentes para simular independência, não faça self-review e não compartilhe credenciais.
+- O perfil/agente não é uma identidade GitHub. Autor e Manager podem ser a mesma conta; isso não cria independência de Reviewer. Não use perfis diferentes na mesma conta para simular revisão independente, não faça self-review e não compartilhe credenciais.
 - A review deve corresponder ao HEAD atual; quando disponível, verifique o `commit_id`. Qualquer novo commit invalida a aprovação anterior até uma nova revisão/aprovação.
 - `COMMENTED`, comentários no PR/Issue, checks verdes, `mergeable` ou validação do Manager não substituem `APPROVED` independente.
 - Se não houver reviewer designado ou se a identidade não for independente/verificável, mantenha o PR bloqueado com o estado `BLOQUEADO — APROVAÇÃO INDEPENDENTE NÃO OBTIDA`. Não use comentário “DECISÃO TÉCNICA: APROVADO” como fallback.
