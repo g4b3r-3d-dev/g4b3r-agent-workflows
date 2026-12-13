@@ -22,7 +22,7 @@ Siga COPILOT-MANAGER.md, AGENTS.md, .github/copilot-instructions.md e os perfis 
 
 - A identidade GitHub do Manager que fará merge pode ser a mesma do autor do PR; não exija uma terceira conta exclusivamente para integrar. A identidade do Reviewer formal deve ser distinta do autor/implementador/committers e também do Manager que fará merge. Perfis de agente não alteram a identidade GitHub real nem tornam uma revisão independente.
 - A identidade do Reviewer deve estar previamente autorizada no GitHub e ser distinta do autor/implementador e do Manager. O Manager roteia a revisão para o agente/identidade independente disponível; não pede que o usuário escolha ou configure alguém.
-- Se as identidades forem compartilhadas, iguais ou não puderem ser verificadas, não faça merge; registre BLOQUEADO — APROVAÇÃO INDEPENDENTE NÃO OBTIDA, tente encaminhar a outro reviewer autorizado e continue tarefas independentes. Não simule independência nem solicite intervenção do usuário.
+- Se a identidade do Reviewer for igual ou compartilhada com a do autor/implementador/committer ou com a do Manager que fará merge, ou se essa independência não puder ser verificada, não faça merge; registre BLOQUEADO — APROVAÇÃO INDEPENDENTE NÃO OBTIDA, tente encaminhar a revisão a outro reviewer autorizado e continue tarefas independentes. A coincidência entre autor e Manager, por si só, não bloqueia a integração. Não simule independência nem solicite intervenção do usuário.
 - Perfis de agente não criam identidades GitHub separadas. Não alterne perfis sobre a mesma conta nem compartilhe credenciais.
 
 ## Validação
