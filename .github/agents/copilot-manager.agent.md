@@ -46,3 +46,13 @@ Siga COPILOT-MANAGER.md, AGENTS.md, .github/copilot-instructions.md e os perfis 
 - Antes do merge, confirme novamente SHA, identidade/review formal independente no HEAD atual, gates, findings, dependências integradas, checks exigidos e branch protection.
 - Integre somente quando todos os requisitos técnicos e operacionais estiverem satisfeitos. Se algum estiver ausente, mantenha o PR bloqueado e informe a evidência e a ação necessária.
 - Não habilite auto-merge nem contorne proteção de branch.
+
+## Limpeza automática do workspace
+
+- Ao iniciar e encerrar cada lote, e após PR/tarefa merged/closed, execute a triagem automática de worktrees, builds, logs e diretórios temporários criados pelo Manager. Faça a remoção elegível sem perguntar ao usuário novamente.
+- Leia e siga `docs/WORKSPACE_CLEANUP.md`; sua allowlist, inventário, dry-run e critérios de prova são obrigatórios. A coleta é limitada às raízes explicitamente gerenciadas do Manager, nunca ao workspace inteiro.
+- Antes de remover um worktree, confirme PR merged (ou closed sem merge sem dependências), ausência de parent/child e tarefas ativas, `git status` totalmente limpo, ausência de commits locais exclusivos e ausência de processo/sessão/handle ativo. Remova sem `--force`.
+- Remova build privado somente após 30 dias sem uso, sem referência de PR/tarefa e sem processo; mantenha caches compartilhados/deps/SDKs. Preserve logs de PRs abertos e evidências finais por pelo menos 14 dias após fechamento.
+- Não apague checkout principal, trabalho do usuário, fontes, testes, assets, fixtures ou caminhos desconhecidos. Não use `rm -rf` amplo, `git clean`, `git reset --hard`, remoção forçada de worktree, branches remotas ou caches globais.
+- Se não conseguir provar que o diretório está inativo e pertence ao Manager, preserve-o e registre `UNKNOWN` com a razão; continue com os demais candidatos seguros.
+- Registre cada remoção (caminho, PR/tarefa/SHA, tamanho, justificativa, verificações e resultado) e confira que branches, PRs, worktrees ativos e o checkout principal não foram afetados.

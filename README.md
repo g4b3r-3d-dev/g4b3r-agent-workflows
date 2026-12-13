@@ -11,6 +11,7 @@ Public collection of the agent profiles and operating instructions used by the G
 - `AGENTS.md`: repository agent context routing and module boundaries from the G4B3R Renderer project.
 - `.github/copilot-instructions.md`: repository-wide instructions for GitHub Copilot.
 - `docs/CONTRIBUTING_AGENTS.md`: contribution workflow for agents.
+- `docs/WORKSPACE_CLEANUP.md`: safe automatic lifecycle cleanup for Manager-owned worktrees, builds and temporary artifacts.
 
 ## Operating model
 
